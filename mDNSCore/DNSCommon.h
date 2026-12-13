@@ -23,6 +23,10 @@
     Change History (most recent first):
 
 $Log: DNSCommon.h,v $
+2026/12/13  Daniel Markstedt (Netatalk fork)
+Move TicksTTL(), RRExpireTime() and MaxUnansweredQueries from mDNS.c to DNSCommon.h
+so that code outside mDNS.c can use them
+
 Revision 1.33  2006/03/10 21:51:41  cheshire
 <rdar://problem/4111464> After record update, old record sometimes remains in cache
 Split out SameRDataBody() into a separate routine so it can be called from other code
@@ -255,6 +259,11 @@ extern mDNSu16 GetRDLength(const ResourceRecord *const rr, mDNSBool estimate);
 
 extern mDNSBool ValidateRData(const mDNSu16 rrtype, const mDNSu16 rdlength, const RData *const rd);
 #define LocalRecordReady(X) ((X)->resrec.RecordType != kDNSRecordTypeUnique && (X)->resrec.RecordType != kDNSRecordTypeDeregistering)
+
+#define TicksTTL(RR) ((mDNSs32)(RR)->resrec.rroriginalttl * mDNSPlatformOneSecond)
+#define RRExpireTime(RR) ((RR)->TimeRcvd + TicksTTL(RR))
+
+#define MaxUnansweredQueries 4
 
 
 // ***************************************************************************

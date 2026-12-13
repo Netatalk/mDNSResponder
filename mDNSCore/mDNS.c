@@ -45,6 +45,10 @@
     Change History (most recent first):
 
 $Log: mDNS.c,v $
+2026/12/13  Daniel Markstedt (Netatalk fork)
+Move TicksTTL(), RRExpireTime() and MaxUnansweredQueries from mDNS.c to DNSCommon.h
+so that code outside mDNS.c can use them
+
 Revision 1.535.2.3  2006/11/10 19:36:42  cheshire
 Further refinement: Only harmonize TTL if the value we're adjusting it to is at least 2 seconds
 
@@ -2309,11 +2313,6 @@ mDNSlocal void AnswerLocalQuestions(mDNS *const m, AuthRecord *rr, mDNSBool AddR
 
 #define TimeToAnnounceThisRecord(RR,time) ((RR)->AnnounceCount && (time) - ((RR)->LastAPTime + (RR)->ThisAPInterval) >= 0)
 #define TimeToSendThisRecord(RR,time) ((TimeToAnnounceThisRecord(RR,time) || (RR)->ImmedAnswer) && ResourceRecordIsValidAnswer(RR))
-#define TicksTTL(RR) ((mDNSs32)(RR)->resrec.rroriginalttl * mDNSPlatformOneSecond)
-#define RRExpireTime(RR) ((RR)->TimeRcvd + TicksTTL(RR))
-
-#define MaxUnansweredQueries 4
-
 // SameResourceRecordSignature returns true if two resources records have the same name, type, and class, and may be sent
 // (or were received) on the same interface (i.e. if *both* records specify an interface, then it has to match).
 // TTL and rdata may differ.

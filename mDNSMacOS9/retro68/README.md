@@ -64,3 +64,12 @@ The linker currently exports all symbols (`-bexpfull`).
 
 Client callbacks run at Open Transport notifier time, so avoid QuickDraw and
 ordinary Memory Manager calls in them; see `mDNSMacOS9/README.txt`.
+
+## Changes to Apple's source
+
+Each changed file records the change at the top of its `$Log` change history.
+
+- `mDNSCore/mDNS.c`, `mDNSCore/DNSCommon.h`: the cache timing macros
+  `TicksTTL()`, `RRExpireTime()`, and `MaxUnansweredQueries` moved from
+  `mDNS.c` to `DNSCommon.h`, so that clients built against the core can use
+  them instead of copying them. The compiled library is unchanged.
